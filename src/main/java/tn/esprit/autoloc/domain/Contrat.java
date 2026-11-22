@@ -31,6 +31,6 @@ public class Contrat {
     private List<Paiement> paiements = new ArrayList<>();
 
     public void setId(Long id) {
-
+        this.idContrat = id;
     }
 }

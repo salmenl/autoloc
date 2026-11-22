@@ -28,5 +28,6 @@ public class Paiement {
     private Contrat contrat;
 
     public void setId(Long id) {
+        this.idPaiement = id;
     }
 }

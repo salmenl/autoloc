@@ -25,5 +25,6 @@ public class Maintenance {
     private Vehicule vehicule;
 
     public void setId(Long id) {
+        this.idMaintenance = id;
     }
 }

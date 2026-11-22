@@ -1,4 +1,6 @@
 package tn.esprit.autoloc.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,12 +21,16 @@ public class Equipement {
     long idEquipement;
 
     String libelle;
+
     @ManyToMany(mappedBy = "equipements")
+    @JsonIgnoreProperties("equipements")
     private List<Vehicule> vehicules = new ArrayList<>();
 
-    public void setId(Long id) {
+    public Long getId() {
+        return idEquipement;
     }
 
-    public Object getId() {
+    public void setId(Long id) {
+        this.idEquipement = id;
     }
 }

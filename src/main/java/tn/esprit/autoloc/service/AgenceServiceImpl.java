@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
@@ -7,6 +8,8 @@ import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repositories.AgenceRepository;
 import tn.esprit.autoloc.repositories.VehiculeRepository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -16,6 +19,9 @@ public class AgenceServiceImpl implements IAgenceService {
 
     private final AgenceRepository agenceRepository;
     private final VehiculeRepository vehiculeRepository;
+
+    private static final DateTimeFormatter FORMAT =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
     // Injection par constructeur
     public AgenceServiceImpl(AgenceRepository agenceRepository,
@@ -67,5 +73,14 @@ public class AgenceServiceImpl implements IAgenceService {
             }
         }
         return agenceSauvegardee;
+    }
+
+
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences() {
+        List<Agence> agences = agenceRepository.findAll();
+        System.out.println("=== Suivi des agences ===");
+        System.out.println("Nombre total d'agences : " + agences.size());
+        System.out.println("Date et heure de vérification : " + LocalDateTime.now().format(FORMAT));
     }
 }

@@ -25,5 +25,6 @@ public class Employe {
     private Agence agence;
 
     public void setId(Long id) {
+        this.idEmploye = id;
     }
 }

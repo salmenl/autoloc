@@ -29,5 +29,6 @@ public class Client {
     private List<Reservation> reservations = new ArrayList<>();
 
     public void setId(Long id) {
+        this.idClient = id;
     }
 }

@@ -9,15 +9,9 @@ body:
 
     \  \"nom\": \"Ben Ali\",\r
 
-    \  \"prenom\": \"Ahmed\",\r
+    \  \"prenom\": \"Sami\",\r
 
-    \  \"role\": \"AGENT\",\r
-
-    \  \"agence\": {\r
-
-    \    \"idAgence\": 2\r
-
-    \  }\r
+    \  \"role\": \"AGENT\"\r
 
     }"
 order: 3000

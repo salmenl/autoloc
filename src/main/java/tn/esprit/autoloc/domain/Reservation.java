@@ -34,5 +34,6 @@ public class Reservation {
     private Contrat contrat;
 
     public void setId(Long id) {
+        this.idReservation = id;
     }
 }
