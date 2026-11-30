@@ -4,10 +4,12 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repositories.EquipementRepository;
 import tn.esprit.autoloc.repositories.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -67,7 +69,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
         }
         return vehiculeRepository.save(vehicule);
     }
-
     @Override
     @Transactional
     public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
@@ -78,6 +79,39 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeRepository.save(vehicule);
     }
 
+    // ===== Atelier Keywords =====
+
+    // Scénario 1
+    @Override
+    public List<Vehicule> getByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    // Scénario 5
+    @Override
+    public List<Vehicule> getByMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(chaine);
+    }
+
+    // Scénario 8
+    @Override
+    public List<Vehicule> getByTarifSuperieur(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    // Scénario 11
+    @Override
+    public List<Vehicule> getByMarqueEtStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    // Scénario 17
+    @Override
+    public List<Vehicule> getDisponiblesTriesParTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    // ===== Tâches planifiées =====
 
     @Scheduled(initialDelay = 5000, fixedRate = 60000)
     public void actualiserEtatVehicules() {
@@ -86,7 +120,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
         System.out.println("Nombre total de véhicules : " + vehicules.size());
         System.out.println("Date et heure d'actualisation : " + LocalDateTime.now().format(FORMAT));
     }
-
 
     @Scheduled(cron = "0 0 9 * * MON")
     public void genererRapportVehicules() {
